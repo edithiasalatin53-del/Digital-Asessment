@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panduan Setup - Aplikasi Ujian 2.0</title>
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:#f4f6fb;
+    color:#222;
+    line-height:1.6;
+    padding:20px;
+  }
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    background:#fff;
+    padding:32px;
+    border-radius:14px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.08);
+  }
+  h1{
+    font-size:26px;
+    color:#0072FF;
+    margin-bottom:6px;
+    background:linear-gradient(45deg,#00C6FF,#0072FF,#784BA0);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  h2{
+    font-size:19px;
+    color:#222;
+    margin-top:28px;
+    margin-bottom:10px;
+    padding-bottom:6px;
+    border-bottom:2px solid #0072FF;
+  }
+  h3{
+    font-size:15px;
+    color:#0072FF;
+    margin-top:18px;
+    margin-bottom:6px;
+  }
+  p{ margin:8px 0; font-size:14.5px; }
+  ol,ul{ margin:10px 0 10px 22px; font-size:14.5px; }
+  li{ margin:5px 0; }
+  code,pre{
+    font-family:"Consolas","Monaco",monospace;
+    font-size:13px;
+    background:#f4f6fb;
+    padding:2px 6px;
+    border-radius:4px;
+    color:#c0392b;
+  }
+  pre{
+    padding:12px;
+    overflow-x:auto;
+    border-left:4px solid #0072FF;
+    margin:10px 0;
+    white-space:pre;
+    color:#333;
+  }
+  .note{
+    background:#fff8e1;
+    border-left:4px solid #ffb300;
+    padding:12px 14px;
+    border-radius:6px;
+    margin:14px 0;
+    font-size:13.5px;
+  }
+  .note b{ color:#b8860b; }
+  .warn{
+    background:#fdecea;
+    border-left:4px solid #e74c3c;
+    padding:12px 14px;
+    border-radius:6px;
+    margin:14px 0;
+    font-size:13.5px;
+  }
+  .warn b{ color:#c0392b; }
+  .ok{
+    background:#eafaf1;
+    border-left:4px solid #27ae60;
+    padding:12px 14px;
+    border-radius:6px;
+    margin:14px 0;
+    font-size:13.5px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin:12px 0;
+    font-size:13.5px;
+  }
+  th,td{
+    border:1px solid #ddd;
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th{ background:#0072FF; color:#fff; }
+  tr:nth-child(even){ background:#f9fbff; }
+  .file-tag{
+    display:inline-block;
+    background:#0072FF;
+    color:#fff;
+    padding:3px 10px;
+    border-radius:14px;
+    font-size:12px;
+    font-weight:600;
+    margin-left:6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Panduan Setup Aplikasi Ujian 2.0</h1>
+  <p style="color:#666">Replica self-hosted dari aplikasi blogspot SMP Negeri 6 Metro &mdash; menggunakan spreadsheet Anda sendiri.</p>
+
+  <div class="ok">
+    <b>STATUS SPREADSHEET ANDA:</b> Sudah diset <i>"Anyone with the link"</i> &mdash; bagus! Namun sheet masih kosong (Sheet1 default, belum ada data SISWA/SOAL).
+    <br><br>
+    <b>SOLUSI OTOMATIS:</b> Saya sudah siapkan <code>setup-sheets.gs</code> &mdash; Google Apps Script yang otomatis membuat semua sheet (SISWA, SOAL, dan 5 sheet soal per mapel) lengkap dengan data contoh. Jalankan sekali di spreadsheet Anda, semua sheet langsung jadi.
+  </div>
+
+  <h2>Cara Otomatis Setup Spreadsheet ( Sekali Klik )</h2>
+  <ol>
+    <li>Buka spreadsheet Anda: <a href="https://docs.google.com/spreadsheets/d/1iYpk3zHnkkuB9zAyrkY6RaiJuXk0cNGRkEYZLfA1HIs/edit" target="_blank">klik di sini</a></li>
+    <li>Menu: <b>Extensions &rarr; Apps Script</b> (atau <i>Ekstensi &rarr; Apps Script</i> dalam Bahasa Indonesia).</li>
+    <li>Di editor Apps Script, hapus semua kode default (<code>function myFunction() {...}</code>).</li>
+    <li>Buka file <code>setup-sheets.gs</code> dari folder <code>download/</code> di editor teks komputer Anda, copy seluruh isinya, paste ke editor Apps Script.</li>
+    <li>Klik ikon <b>Save</b> (disket) &mdash; beri nama project "Setup Ujian".</li>
+    <li>Pada dropdown fungsi di toolbar atas, pilih <b>setupSample</b>.</li>
+    <li>Klik <b>Run</b> (tombol ▶).</li>
+    <li>Saat diminta authorization:
+      <ul>
+        <li>Klik <b>Review permissions</b> / <i>Tinjau izin</i></li>
+        <li>Pilih akun Google Anda</li>
+        <li>Klik <b>Advanced</b> / <i>Lanjutan</i> &rarr; <b>Go to Setup Ujian (unsafe)</b></li>
+        <li>Klik <b>Allow</b> / <i>Izinkan</i></li>
+      </ul>
+    </li>
+    <li>Tunggu sampai muncul log <b>"SETUP SELESAI"</b> di panel Execution log (sekitar 10&ndash;20 detik).</li>
+    <li>Tutup tab Apps Script. Kembali ke spreadsheet &mdash; sekarang ada 7 sheet: SISWA, SOAL, SOAL-B-INDO, SOAL-MTK, SOAL-PP, SOAL-IPA, SOAL-AGAMA.</li>
+  </ol>
+
+  <div class="note">
+    <b>Fungsi alternatif di file .gs:</b><br>
+    &bull; <code>setupSample()</code> &mdash; buat sheet dengan data contoh (11 siswa, 5 mapel). <b>Rekomendasi untuk uji coba.</b><br>
+    &bull; <code>setupFromOriginal()</code> &mdash; copy 706 siswa + 48 mapel dari spreadsheet asli SMPN 6 Metro. Hanya jika Anda ingin data persis sama dengan sekolah aslinya.<br>
+    &bull; <code>testAccess()</code> &mdash; cek apakah script bisa akses spreadsheet Anda (test awal).
+  </div>
+
+  <h2>Setelah Setup Selesai &mdash; Matikan Mode Demo</h2>
+  <ol>
+    <li>Buka file <code>ujian-online-app.html</code> di editor teks (Notepad, VS Code, dll).</li>
+    <li>Tekan <b>Ctrl+F</b>, cari: <code>DEMO_MODE = true</code> (ada di bagian bawah file, sekitar baris 1300+).</li>
+    <li>Ganti <code>true</code> menjadi <code>false</code>. Tepatnya: <code>window.DEMO_MODE = false;</code></li>
+    <li>Simpan file.</li>
+    <li>Sekarang aplikasi membaca dari spreadsheet Anda (bukan data contoh lagi).</li>
+  </ol>
+
+  <div class="warn">
+    <b>Penting soal URL:</b> Aplikasi memakai parameter <code>&amp;sheet=SISWA</code> dan <code>&amp;sheet=SOAL</code> (bukan <code>&amp;gid=0</code>).
+    Jadi walau Google menetapkan gid acak untuk sheet baru Anda, aplikasi tetap menemukan sheet yang benar berdasarkan nama.
+    Pastikan nama sheet persis: <b>SISWA</b> (huruf kapital) dan <b>SOAL</b>.
+  </div>
+
+  <h2>Coba Sekarang (Mode Demo)</h2>
+  <p>Buka <code>ujian-online.html</code> melalui hosting HTTPS atau server lokal:</p>
+  <pre>cd folder-yang-berisi-file
+python3 -m http.server 8080
+# buka http://localhost:8080/ujian-online.html</pre>
+  <p>Klik <b>Masuk</b> &rarr; muncul halaman ujian. Coba login dengan akun contoh:</p>
+  <table>
+    <tr><th>Kelas</th><th>Nama</th><th>Password</th></tr>
+    <tr><td>71</td><td>Ahmad Zaki Pratama</td><td>01012010</td></tr>
+    <tr><td>71</td><td>Siti Aminah Ramadhani</td><td>02022010</td></tr>
+    <tr><td>72</td><td>Maria Goretti Putri</td><td>04042010</td></tr>
+    <tr><td>81</td><td>Dewi Lestari Anggraini</td><td>06062010</td></tr>
+    <tr><td>91</td><td>Ni Made Ayu Saraswati</td><td>08082010</td></tr>
+  </table>
+  <div class="note">Di mode demo, jadwal sesi pagi/siang &amp; token pengawas di-bypass otomatis. Pilih mapel apa pun &rarr; isi token apa pun (mis. <code>123456</code>) &rarr; klik <b>Mulai Ujian</b>.</div>
+
+  <h2>1. File yang sudah disiapkan</h2>
+  <table>
+    <tr><th>File</th><th>Fungsi</th></tr>
+    <tr><td><code>ujian-online.html</code></td><td>Splash screen (menyerupai tampilan Android). Tombol <b>Masuk</b> mengarah ke aplikasi ujian siswa.</td></tr>
+    <tr><td><code>ujian-online-app.html</code></td><td><b>App ujian siswa</b> (login, soal, timer, anti-cheat). Membaca sheet SISWA + SOAL. DEMO_MODE aktif.</td></tr>
+    <tr><td><code>panel-guru.html</code></td><td><b>Portal Dewan Guru/Pengawas</b> (login guru, generate token ujian, blokir siswa, rekap nilai, preview soal). Membaca sheet GURU + SISWA + SOAL. DEMO_MODE_PORTAL aktif.</td></tr>
+    <tr><td><code>setup-sheets.gs</code></td><td>Apps Script otomatis bikin semua sheet (SISWA, GURU, SOAL, + 5 sheet soal per mapel) + datanya.</td></tr>
+    <tr><td><code>logo_smp6.png</code></td><td>Logo sekolah (dipakai splash).</td></tr>
+    <tr><td><code>template-siswa.csv</code></td><td>Template Sheet SISWA (database siswa, password, nilai).</td></tr>
+    <tr><td><code>template-soal.csv</code></td><td>Template Sheet SOAL (daftar mapel &amp; link soal).</td></tr>
+    <tr><td><code>template-soal-mapel.csv</code></td><td>Template sheet soal per mapel (struktur 8 baris awal + tabel soal).</td></tr>
+  </table>
+
+  <h2>Arsitektur Sistem</h2>
+  <p>Dua aplikasi saling terhubung via spreadsheet &amp; token:</p>
+  <ol>
+    <li><b>Panel Dewan Guru</b> (<code>panel-guru.html</code>) &mdash; guru login dengan nama + password default <code>123456</code>, lihat <b>token ujian live</b> yang berganti setiap 2 menit, blokir siswa, lihat rekap nilai.</li>
+    <li><b>App Ujian Siswa</b> (<code>ujian-online-app.html</code>) &mdash; siswa login dengan kelas + nama + password (tanggal lahir) + <b>token dari guru</b>.</li>
+  </ol>
+  <p>Token di kedua app pakai algoritma sama persis (<code>TOKEN_SECRET_KEY = "SMP Negeri 6 Metro"</code>, durasi 2 menit). Jadi token yang guru lihat di panel = token yang siswa masukkan di app ujian.</p>
+
+  <h2>2. Siapkan Spreadsheet Anda</h2>
+  <p>Spreadsheet Anda: <code>https://docs.google.com/spreadsheets/d/1iYpk3zHnkkuB9zAyrkY6RaiJuXk0cNGRkEYZLfA1HIs/edit</code></p>
+
+  <h3>A. Buat 3 Sheet (tab di bagian bawah)</h3>
+  <ol>
+    <li>Buka spreadsheet Anda.</li>
+    <li>Klik tanda <b>+</b> di kiri bawah untuk menambah sheet hingga total ada minimal 3 tab.</li>
+    <li>Rename sheet pertama menjadi <code>SISWA</code>, kedua <code>SOAL</code>, ketiga <code>SOAL-B-INDO</code> (contoh).</li>
+    <li>Catat <b>gid</b> tiap sheet &mdash; lihat URL saat membuka sheet tersebut: <code>...edit#gid=<b>0</b></code>. Angka di akhir adalah gid.</li>
+  </ol>
+
+  <div class="note">
+    <b>Default di aplikasi:</b> SISWA di gid=0, SOAL di gid=1. Jika urutan sheet Anda berbeda, buka <code>ujian-online-app.html</code> di editor teks, cari <code>KONFIGURASI_UJIAN</code> (sekitar baris 20), dan ganti angka <code>gid=</code> di URL <code>LINK_DATABASE_SISWA</code> dan <code>LINK_DATABASE_SOAL</code>.
+  </div>
+
+  <h3>B. Isi Sheet 1 (SISWA) &mdash; database siswa &amp; nilai</h3>
+  <p>Import <code>template-siswa.csv</code> ke Sheet 1: <b>File &rarr; Import &rarr; Upload</b>. Struktur kolom:</p>
+  <table>
+    <tr><th>Kolom</th><th>Isi</th></tr>
+    <tr><td>KELAS</td><td>Kode kelas, mis. <code>71</code> (kelas 7-1), <code>81</code>, <code>91</code></td></tr>
+    <tr><td>NAMA</td><td>Nama lengkap siswa</td></tr>
+    <tr><td>LEVEL</td><td>Level kesulitan soal yang berlaku untuk siswa ini (1-10)</td></tr>
+    <tr><td>Password</td><td>Password login siswa (biasanya tanggal lahir format <code>DDMMYYYY</code>)</td></tr>
+    <tr><td>Blokir</td><td>Kosong = tidak diblokir. Diisi pesan = siswa diblokir ujian tertentu.</td></tr>
+    <tr><td>Agama Siswa</td><td>Agama untuk filter mapel agama (Islam/Kristen/Katholik/Hindu/Buddha/Konghucu)</td></tr>
+    <tr><td>Kolom mapel (G+)</td><td>Nilai per mapel. Awalnya kosong/0. Diisi otomatis setelah siswa submit.</td></tr>
+  </table>
+  <div class="warn"><b>Penting:</b> Nama kolom mapel harus persis sama dengan yang ada di Sheet 2 (kolom <code>Mata Pelajaran</code>).</div>
+
+  <h3>C. Isi Sheet 2 (SOAL) &mdash; daftar mapel &amp; link</h3>
+  <p>Import <code>template-soal.csv</code> ke Sheet 2. Struktur kolom:</p>
+  <table>
+    <tr><th>Kolom</th><th>Isi</th></tr>
+    <tr><td>No</td><td>Nomor urut</td></tr>
+    <tr><td>Mata Pelajaran</td><td>Nama mapel (harus sama persis dengan nama kolom mapel di Sheet 1)</td></tr>
+    <tr><td>Kode</td><td><code>Buka</code> = mapel aktif. <code>Tutup</code> = mapel disembunyikan.</td></tr>
+    <tr><td>Link</td><td>URL CSV gviz ke sheet soal per mapel</td></tr>
+    <tr><td>Kelas</td><td>Kelas yang boleh mengerjakan mapel ini (mis. <code>7</code>, <code>8</code>, <code>9</code>)</td></tr>
+  </table>
+  <p>Format URL Link (gunakan gviz):</p>
+  <pre>https://docs.google.com/spreadsheets/d/1iYpk3zHnkkuB9zAyrkY6RaiJuXk0cNGRkEYZLfA1HIs/gviz/tq?tqx=out:csv&gid=<b>GID_SHEET_SOAL</b></pre>
+  <p>Ganti <code>GID_SHEET_SOAL</code> dengan gid sheet soal per mapel (mis. <code>2</code> untuk SOAL-B-INDO).</p>
+
+  <h3>D. Isi Sheet 3+ (SOAL per mapel)</h3>
+  <p>Import <code>template-soal-mapel.csv</code> ke setiap sheet soal. Struktur baris:</p>
+  <table>
+    <tr><th>Baris</th><th>Kolom A</th><th>Kolom B</th><th>Arti</th></tr>
+    <tr><td>1</td><td>Judul</td><td>KODE7</td><td>Kode mapel + kelas (untuk header soal)</td></tr>
+    <tr><td>2</td><td>Waktu Kirim</td><td>ON / OFF</td><td>ON = tombol kirim aktif, OFF = tombol kirim mati</td></tr>
+    <tr><td>3</td><td>LEVEL</td><td>1</td><td>Level default soal yang ditampilkan</td></tr>
+    <tr><td>4</td><td>DELAY</td><td>15</td><td>Jeda (detik) sebelum tombol Lanjut aktif</td></tr>
+    <tr><td>5 (header)</td><td>No</td><td>Pertanyaan</td><td>Header tabel: <code>No,Pertanyaan,Kunci Jawaban,Opsi 1,Opsi 2,Opsi 3,Link Gambar,BACAAN</code></td></tr>
+    <tr><td>6+</td><td>1,2,3...</td><td>Teks soal</td><td>Soal pilihan ganda (4 opsi). Kolom Link Gambar opsional (URL gambar).</td></tr>
+  </table>
+
+  <h2>3. Set Sharing Spreadsheet ke Publik</h2>
+  <div class="warn">
+    <b>Wajib.</b> Tanpa ini, fetch CSV dari browser akan gagal (Google balas halaman login).
+  </div>
+  <ol>
+    <li>Di spreadsheet, klik tombol <b>Bagikan / Share</b> (kanan atas).</li>
+    <li>Pada <b>Akses umum / General access</b>, ubah dari "Restricted" menjadi <b>Anyone with the link</b>.</li>
+    <li>Pastikan role = <b>Viewer / Penampil</b>.</li>
+    <li>Klik <b>Selesai / Done</b>.</li>
+  </ol>
+  <div class="ok">Setelah ini, link <code>gviz/tq?tqx=out:csv</code> akan mengembalikan CSV dengan header CORS yang benar.</div>
+
+  <h2>4. Hosting HTML</h2>
+  <p>Aplikasi butuh HTTPS origin agar fetch Google Sheets bebas CORS. Pilih salah satu:</p>
+  <h3>Opsi A &mdash; Blogspot (paling mirip aslinya)</h3>
+  <ol>
+    <li>Buat blog baru di <code>blogger.com</code>.</li>
+    <li>Buat halaman baru (Page) berjudul "Ujian".</li>
+    <li>Mode HTML, paste isi <code>ujian-online-app.html</code> ke dalamnya.</li>
+    <li>Publish.</li>
+  </ol>
+  <h3>Opsi B &mdash; GitHub Pages</h3>
+  <ol>
+    <li>Buat repo baru, upload semua file dari folder <code>download/</code>.</li>
+    <li>Settings &rarr; Pages &rarr; Source: main branch.</li>
+    <li>Akses via <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/ujian-online.html</code>.</li>
+  </ol>
+  <h3>Opsi C &mdash; Server lokal (untuk uji coba)</h3>
+  <pre>cd /home/z/my-project/download
+python3 -m http.server 8080
+# lalu buka http://localhost:8080/ujian-online.html</pre>
+  <div class="warn"><b>Jangan buka langsung file://</b> &mdash; browser akan mengirim Origin: null yang ditolak Google.</div>
+
+  <h2>5. Apps Script (opsional)</h2>
+  <p>Konfigurasi saat ini masih memakai Apps Script URL milik blogspot aslinya untuk:</p>
+  <ul>
+    <li>Mengirim nilai siswa ke Google Sheet backend (terpisah dari spreadsheet Anda)</li>
+    <li>Mengambil waktu server (untuk anti-cheat)</li>
+  </ul>
+  <p>Jika ingin nilai masuk ke spreadsheet ANDA sendiri, Anda perlu deploy Apps Script sendiri. Cari baris berikut di <code>ujian-online-app.html</code> (di dalam <code>KONFIGURASI_UJIAN</code>):</p>
+  <pre>LINK_SCRIPT_KELAS_7: "https://script.google.com/macros/s/AKfycbwRScuiUTxzXfDbILob4sfn-_Sc5sG8scUK9gkJ7myjxFXqD6JYenKWgit_W7pQZcESTw/exec",
+LINK_SCRIPT_KELAS_8: "https://script.google.com/macros/s/AKfycbyGlssTikz13H--A5x1X5wxU5m0qUBmmTiohR7Ev9K8Li10176ESKdan2wtMNfjoRFedw/exec",
+LINK_SCRIPT_KELAS_9: "https://script.google.com/macros/s/AKfycbz3TAD6Ak-YCqjrIlwvMscAamCkGeh3ueWBIFNeACQ4AF8KazkHEwEYC2zcvDruvVhG/exec",</pre>
+  <p>Ganti ketiganya dengan URL Apps Script web app Anda sendiri (deploy via <code>script.google.com</code> &rarr; New Project &rarr; Deploy &rarr; Web app).</p>
+
+  <h2>6. Coba Login</h2>
+  <ol>
+    <li>Buka <code>ujian-online.html</code> di browser (via hosting HTTPS).</li>
+    <li>Klik <b>Masuk</b>. Halaman ujian akan tampil.</li>
+    <li>Pilih kelas &rarr; nama &rarr; isi password (tanggal lahir format DDMMYYYY).</li>
+    <li>Pilih mapel &rarr; isi token (minta ke pengawas) &rarr; klik <b>Mulai Ujian</b>.</li>
+  </ol>
+  <div class="ok">Jika login gagal padahal spreadsheet sudah publik, cek Console browser (F12). Pesan error fetch = CORS/sharing belum benar.</div>
+
+  <h2>7. Kustomisasi Lanjut</h2>
+  <p>Semua pengaturan ada di objek <code>KONFIGURASI_UJIAN</code> (baris ~20 di <code>ujian-online-app.html</code>):</p>
+  <ul>
+    <li><code>TAMPILKAN_POPUP_PENGUMUMAN</code> : true/false</li>
+    <li><code>JADWAL_SESI</code> : jadwal pagi/siang per kelas</li>
+    <li><code>TOKEN_SECRET_KEY</code> : kunci generator token (wajib sama dengan portal pengawas)</li>
+    <li><code>KODE_PANEL_ADMIN</code> : kode akses panel admin (klik 5x pojok kanan atas)</li>
+    <li><code>LINK_WA_PANITIA</code> &amp; <code>NOMOR_WA_TAMPIL</code> : kontak WhatsApp panitia</li>
+  </ul>
+
+  <hr style="margin:30px 0;border:none;border-top:1px solid #eee">
+  <p style="color:#888;font-size:12px">Replica dibuat dari APK <code>Ujian 2.0.apk</code> (com.example.ujianonline v1.0) &mdash; layout &amp; logika JavaScript diambil dari halaman blogspot smpn6-metro.</p>
+</div>
+</body>
+</html>
